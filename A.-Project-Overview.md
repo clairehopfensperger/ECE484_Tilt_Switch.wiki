@@ -22,7 +22,7 @@ Since the tilt switch is a very simple "chip" and is in one of two states ("ON" 
 </ol>
 <br>
 
-## Executing the Projects
+## Running Programs on the Arduino UNO R3
 When compiling and uploading programs to the Arduino, the user can adjust the **compile_script.py** to match their system directories and files. First, the user should change the `path_win_avr` variable to match the path of where their avr package is located. Then, the user should adjust the `files_to_compile`, `directories`, and `file_to_compile` variables to match what files they are compiling and uploading to the Arduino. 
 <br> 
 
