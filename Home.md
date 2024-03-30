@@ -5,3 +5,4 @@ Created by Claire Hopfensperger
 # Directory
 ### <a href="https://github.com/clairehopfensperger/ECE484_Tilt_Switch/wiki/A.-Project-Overview">A. Project Overview</a>
 ### <a href="https://github.com/clairehopfensperger/ECE484_Tilt_Switch/wiki/B.-Design-Description">B. Design Description</a>
+### <a href="https://github.com/clairehopfensperger/ECE484_Tilt_Switch/wiki/C.-Results">C. Results</a>
