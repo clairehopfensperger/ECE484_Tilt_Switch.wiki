@@ -20,4 +20,51 @@ Because I added the LCD screen, I had to adjust which digital pins my tilt switc
 <br>
 
 ## Software Design
+
+### Initial Program: XY Plane Level
+
+#### tilt_level.c
+As seen below, I had constant variables that held the number of tilt switches I was using and which pins they were connected to. Then, I traversed through the array holding the tilt switch pins and set them to be inputs. Initially, I had all of my tilt switches connected to Arduino port D pins, so I could put all of the pin locations in the same array.
+
+```cpp
+const int numTiltSwitches = 4;
+int tiltSwitches[numTiltSwitches];
+tiltSwitches[0] = PD2;
+tiltSwitches[1] = PD3;
+tiltSwitches[2] = PD4;
+tiltSwitches[3] = PD5;
+
+for (int i = 0; i < numTiltSwitches; i++) {
+    // Set tilt switch pins as input
+    DDRD &= ~(1 << tiltSwitches[i]);
+}
+```
+<br>
+
+To check if 
+
+
+#### libTiltSwitch/tilt_switch.c
+```cpp
+// Checks what state the tilt switch connected to tiltSwitchPin is in.
+int checkState(int tiltSwitchPin)
+{
+    return (PIND & (1 << tiltSwitchPin));  // tilt switch must be in port D
+}
+
+// Checks if all of the tilt switches are in their ON state.
+int checkAllOn(int numTiltSwitches, int tiltSwitches[])
+{
+    int on = 1;
+    for (int i = 0; i < numTiltSwitches; i++)
+    {
+        if (checkState(tiltSwitches[i]))
+        {
+            on = 0;
+            return on;
+        }
+    }
+    return on;
+}
+```
 <br>
