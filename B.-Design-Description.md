@@ -62,15 +62,33 @@ while(1)
 <br>
 
 #### libTiltSwitch/tilt_switch.c
+In my tilt switch library, I made a handful of helper functions which include the two functions shown below. Since I initially only had tilt switches connected to Arduino port D pins, I only needed to make the helper functions work for port D. At this point, the `checkState()` function can only check the state of a tilt switch connected to a port D pin.
+
+
 ```c
-// Checks what state the tilt switch connected to tiltSwitchPin is in.
+/**
+ * Checks what state the tilt switch connected to tiltSwitchPin is in.
+ * @param tiltSwitchPin which pin the tilt switch is connected to.
+ * @return An int being 1 or 0 representing a HIGH or LOW signal; HIGH (1)
+ *      means the tilt switch is in its OFF state, and LOW (0) means its in
+ *      its ON state.
+*/
 int checkState(int tiltSwitchPin)
 {
     return (PIND & (1 << tiltSwitchPin));  // tilt switch must be in port D
 }
 ```
+
+The `checkAllOn()` function below iterates through all of the tilt switch pins and checks their states using the `checkState()` function above. I purposefully put all of the tilt switch pins in an array so that I could more efficiently iterate through them all.
+
 ```c
-// Checks if all of the tilt switches are in their ON state.
+/**
+ * Checks if all of the tilt switches are in their ON state.
+ * @param numTiltSwitches how many tilt switches are connected to the system.
+ * @param tiltSwitches integer array of tilt switch pins.
+ * @return An int being 1 or 0, 1 (true) meaning all tilt switches are in ON state,
+ *      0 (false) meaning not all tilt switches are in ON state.
+*/
 int checkAllOn(int numTiltSwitches, int tiltSwitches[])
 {
     int on = 1;
