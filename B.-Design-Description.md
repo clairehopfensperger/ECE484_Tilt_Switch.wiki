@@ -26,7 +26,7 @@ Because I added the LCD screen, I had to adjust which digital pins my tilt switc
 #### tilt_level.c
 As seen below, I had constant variables that held the number of tilt switches I was using and which pins they were connected to. Then, I traversed through the array holding the tilt switch pins and set them to be inputs. Initially, I had all of my tilt switches connected to Arduino port D pins, so I could put all of the pin locations in the same array.
 
-```cpp
+```c
 const int numTiltSwitches = 4;
 int tiltSwitches[numTiltSwitches];
 tiltSwitches[0] = PD2;
@@ -39,19 +39,37 @@ for (int i = 0; i < numTiltSwitches; i++) {
     DDRD &= ~(1 << tiltSwitches[i]);
 }
 ```
+
+To check if the breadboard was level, I used the helper function `checkAllOn()` from **libTiltSwitch/tilt_switch.c** inside a while loop to constantly check if all of the tilt switches are connected. I then turned on an LED connected to digital pin 8 whenever the breadboard was level and turned the LED off when it was not level.
+
+```c
+while(1)
+{     
+    if (checkAllOn(numTiltSwitches, tiltSwitches))
+    {
+        // Turning output pin on
+        PORTB |= _BV(PORTB0);
+    }
+    else
+    {
+        // Turning output pin off
+        PORTB &= ~_BV(PORTB0);
+    }  
+    _delay_ms(100);
+}
+```
+
 <br>
 
-To check if 
-
-
 #### libTiltSwitch/tilt_switch.c
-```cpp
+```c
 // Checks what state the tilt switch connected to tiltSwitchPin is in.
 int checkState(int tiltSwitchPin)
 {
     return (PIND & (1 << tiltSwitchPin));  // tilt switch must be in port D
 }
-
+```
+```c
 // Checks if all of the tilt switches are in their ON state.
 int checkAllOn(int numTiltSwitches, int tiltSwitches[])
 {
