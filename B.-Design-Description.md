@@ -104,3 +104,5 @@ int checkAllOn(int numTiltSwitches, int tiltSwitches[])
 }
 ```
 <br>
+
+### Revised Program: Controller and XY Plane Level
