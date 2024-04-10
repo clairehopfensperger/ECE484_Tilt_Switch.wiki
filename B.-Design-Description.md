@@ -106,3 +106,7 @@ int checkAllOn(int numTiltSwitches, int tiltSwitches[])
 <br>
 
 ### Revised Program: Controller and XY Plane Level
+
+<br>
+
+### Next Page: <a href="https://github.com/clairehopfensperger/ECE484_Tilt_Switch/wiki/C.-Results">C. Results</a>
