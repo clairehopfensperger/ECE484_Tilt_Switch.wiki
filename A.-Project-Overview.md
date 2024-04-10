@@ -21,18 +21,3 @@ Since the tilt switch is a very simple "chip" and is in one of two states ("ON" 
 <li>Made a working controller that moved a character on an LCD screen!</li>
 </ol>
 <br>
-
-## Running Programs on the Arduino UNO R3
-When compiling and uploading programs to the Arduino, the user can adjust the **compile_script.py** to match their system directories and files. First, the user should change the `path_win_avr` variable to match the path of where their avr package is located. Then, the user should adjust the `files_to_compile`, `directories`, and `file_to_compile` variables to match what files they are compiling and uploading to the Arduino. 
-<br> 
-
-For example, as seen below, my main file I am compiling is 'tilt_test' as included in `files_to_compile` and `file_to_compile`, and the other files I must compile with it are 'libTiltSwitch/tilt_switch' (the tilt switch library files) and 'libLCD/HD44780' (the LCD library files) as included in `files_to_compile`. I also included what directories those files are within in the `directories` variable.
-
-```py
-# tilt test
-files_to_compile = ['tilt_test', 'libTiltSwitch/tilt_switch', 'libLCD/HD44780'] 
-directories = ['libTiltSwitch', 'libLCD']
-file_to_compile = 'tilt_test'
-```
-
-Once the **compile_script.py** is adjusted, the user should go to the terminal, navigate to where all of the program files and compile script are, and run `python3 compile_script.py 4 [COM]` where [COM] is the name of their computer's COM port that their Arduino is plugged into. If the compile script ran successfully, the program is compiled and uploaded to the Arduino now!
