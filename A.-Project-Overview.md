@@ -22,4 +22,5 @@ Since the tilt switch is a very simple "chip" and is in one of two states ("ON" 
 </ol>
 <br>
 
+___
 ### Next page: <a href="https://github.com/clairehopfensperger/ECE484_Tilt_Switch/wiki/B.-Design-Description">B. Design Description</a>
