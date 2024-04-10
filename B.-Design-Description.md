@@ -10,7 +10,7 @@ Initially, all of my tilt switches were connected to pins in the same Arduino po
 
 <br>
 
-### Revised Circuit Setup: Controller and XY Plane Level
+### Revised Circuit Setup: XY Plane Level and Controller
 <p align = "left">
   <img src = "https://github.com/clairehopfensperger/ECE484_Tilt_Switch/blob/main/media/tilt_controller_level_setup.png" width = 600>
 </p>
@@ -105,7 +105,7 @@ int checkAllOn(int numTiltSwitches, int tiltSwitches[])
 ```
 <br>
 
-### Revised Program: Controller and XY Plane Level
+### Revised Program: XY Plane Level and Controller
 
 #### tilt_level.c and tilt_control.c
 Since I revised my circuit setup to include the LCD screen, I now needed to be able to use tilt switches connected to the Arduino ports B and D simultaneously, so my initial programs now did not work. My revised programs now include two tilt switch arrays, one for port B and another for port D. Then, to clean up the main code a bit, I made `setupTiltSwitches(B/D)()` functions that set all the tilt switch pins in each Arduino port to inputs.
