@@ -21,3 +21,5 @@ Since the tilt switch is a very simple "chip" and is in one of two states ("ON" 
 <li>Made a working controller that moved a character on an LCD screen!</li>
 </ol>
 <br>
+
+### Next page: <a href="https://github.com/clairehopfensperger/ECE484_Tilt_Switch/wiki/B.-Design-Description">B. Design Description</a>
