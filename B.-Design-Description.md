@@ -107,6 +107,134 @@ int checkAllOn(int numTiltSwitches, int tiltSwitches[])
 
 ### Revised Program: Controller and XY Plane Level
 
+#### tilt_level.c and tilt_control.c
+Since I revised my circuit setup to include the LCD screen, I now needed to be able to use tilt switches connected to the Arduino ports B and D simultaneously, so my initial programs now did not work. My revised programs now include two tilt switch arrays, one for port B and another for port D. Then, to clean up the main code a bit, I made `setupTiltSwitches(B/D)()` functions that set all the tilt switch pins in each Arduino port to inputs.
+
+```c
+// B port tilt switch pins.
+const int numTiltSwitchesB = 2;
+int tiltSwitchesB[numTiltSwitchesB];
+tiltSwitchesB[0] = PB0;
+tiltSwitchesB[1] = PB1;
+setupTiltSwitchesB(numTiltSwitchesB, tiltSwitchesB);
+
+// D port tilt switch pins.
+const int numTiltSwitchesD = 2;
+int tiltSwitchesD[numTiltSwitchesD];
+tiltSwitchesD[0] = PD2;
+tiltSwitchesD[1] = PD3;
+setupTiltSwitchesD(numTiltSwitchesD, tiltSwitchesD);
+```
+<br>
+
+#### tilt_level.c
+In this revised program, I am still using the `checkAllOn()` function, but I revised it so it could check tilt switch pins connected to both ports B and D.
+
+```c
+if (checkAllOn(numTiltSwitchesB, tiltSwitchesB, numTiltSwitchesD,
+    tiltSwitchesD))
+{
+    // Turning output pin on
+    PORTB |= _BV(PORTB5);
+    LCD_PrintString("Level!");
+}
+```
+<br>
+
+#### tilt_control.c
+To make my tilt switch controller, I correlated each tilt switch with a direction and made four if-statements for each direction that checked the state of the correlating tilt switch. For example, the if-statement for moving a character up on the LCD screen is shown below. If `checkState(B/D)()` returns a HIGH, that means the switch is tilted, and the character on the LCD screen should move in that correlating direction.
+
+```c
+// Move character up
+if (checkStateB(tiltSwitchesB[0]))
+{
+    if (row - 1 < 0)
+    {
+        row = row;
+    }
+    else 
+    {
+        row--;
+    }
+    LCD_Clear();
+    LCD_GotoXY(column, row);
+    LCD_PrintChar('!');
+}
+```
+<br>
+
+#### libTiltSwitch/tilt_switch.c
+The main changes I made to the tilt switch library were adjusting all of the functions so that they would work with pins in both Arduino ports B and D. This change included making duplicates of functions so there would be one for port B and another for port D.
+<br>
+
+The following two code snippets are examples of functions specifically made for port B pins, but there are also matching port D functions included in the library as well. These functions are used in the revised code snippets shown above.
+
+```c
+/**
+ * Sets port B tilt switch pins as input.
+ * @param numTiltSwitches how many port B tilt switches are connected to the
+ *      system.
+ * @param tiltSwitches integer array of tilt switch pins.
+*/
+void setupTiltSwitchesB(int numTiltSwitchesB, int tiltSwitchesB[])
+{
+    for (int i = 0; i < numTiltSwitchesB; i++) {
+        DDRB &= ~(1 << tiltSwitchesB[i]);
+    }
+}
+```
+
+```c
+/**
+ * Checks the state of the tilt switch connected to tiltSwitchPin in port B.
+ * @param tiltSwitchPin which pin the tilt switch is connected to.
+ * @return An int being 1 or 0 representing a HIGH or LOW signal; HIGH (1)
+ *      means the tilt switch is in its OFF state, and LOW (0) means its in
+ *      its ON state.
+*/
+int checkStateB(int tiltSwitchPin)
+{
+    return (PINB & (1 << tiltSwitchPin));
+}
+```
+<br>
+
+Another adjustment I made to the tilt switch library was to `checkAllOn()` so that it could check pins in ports B and D in the same function call.
+```c
+/**
+ * Checks if all of the tilt switches are in their ON state.
+ * @param numTiltSwitchesB how many tilt switches are connected to port B.
+ * @param numTiltSwitchesD how many tilt switches are connected to port D.
+ * @param tiltSwitchesB integer array of tilt switch pins in port B.
+ * @param tiltSwitchesD integer array of tilt switch pins in port D.
+ * @return An int being 1 or 0, 1 (true) meaning all tilt switches are in ON state,
+ *      0 (false) meaning not all tilt switches are in ON state.
+*/
+int checkAllOn(int numTiltSwitchesB, int tiltSwitchesB[], int numTiltSwitchesD,
+        int tiltSwitchesD[])
+{
+    int on = 1;
+    // Check tilt switches connected to port B
+    for (int i = 0; i < numTiltSwitchesB; i++)
+    {
+        if (checkStateB(tiltSwitchesB[i]))
+        {
+            on = 0;
+            return on;
+        }
+    }
+    // Check tilt switches connected to port D
+    for (int i = 0; i < numTiltSwitchesD; i++)
+    {
+        if (checkStateD(tiltSwitchesD[i]))
+        {
+            on = 0;
+            return on;
+        }
+    }
+    return on;
+}
+```
 <br>
 
 ___
