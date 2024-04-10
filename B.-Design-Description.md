@@ -108,7 +108,7 @@ int checkAllOn(int numTiltSwitches, int tiltSwitches[])
 ### Revised Program: XY Plane Level and Controller
 
 #### tilt_level.c and tilt_control.c
-Since I revised my circuit setup to include the LCD screen, I now needed to be able to use tilt switches connected to the Arduino ports B and D simultaneously, so my initial programs now did not work. My revised programs now include two tilt switch arrays, one for port B and another for port D. Then, to clean up the main code a bit, I made `setupTiltSwitches(B/D)()` functions that set all the tilt switch pins in each Arduino port to inputs.
+Since I revised my circuit setup to include the LCD screen, I now needed to be able to use tilt switches connected to the Arduino ports B and D simultaneously, so my initial programs now did not work. My revised programs now include two tilt switch arrays, one for port B tilt switch pins and another for port D tilt switch pins. Then, to clean up the main code a bit, I made `setupTiltSwitches(B/D)()` functions that set all the tilt switch pins in each Arduino port to inputs.
 
 ```c
 // B port tilt switch pins.
