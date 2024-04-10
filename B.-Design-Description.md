@@ -6,7 +6,7 @@
   <img src = "https://github.com/clairehopfensperger/ECE484_Tilt_Switch/blob/main/media/tilt_level_setup.png" width = 600>
 </p>
 
-Initially, all of my tilt switches were connected to pins in the same Arduino port (port D), so my helper functions only needed to work for port D pins.
+Initially, all of my tilt switches were connected to pins in the same Arduino port (port D), so my tilt switch library functions only needed to work for port D pins.
 
 <br>
 
@@ -15,7 +15,7 @@ Initially, all of my tilt switches were connected to pins in the same Arduino po
   <img src = "https://github.com/clairehopfensperger/ECE484_Tilt_Switch/blob/main/media/tilt_controller_level_setup.png" width = 600>
 </p>
 
-Because I added the LCD screen, I had to adjust which digital pins my tilt switches were connected to. Now, since I have tilt switches connected to Arduino port B and port D pins, I had to figure out how to adjust the helper functions so that all of the tilt switches could function while being in two different Arduino ports.
+Because I added the LCD screen, I had to adjust which digital pins my tilt switches were connected to. Now, since I have tilt switches connected to Arduino port B and port D pins, I had to figure out how to adjust the tilt switch library functions so that all of the tilt switches could function while being in two different Arduino ports.
 
 <br>
 
@@ -24,7 +24,7 @@ Because I added the LCD screen, I had to adjust which digital pins my tilt switc
 ### Initial Program: XY Plane Level
 
 #### tilt_level.c
-In this first design, I had a constant integer variable holding the number of tilt switches I was using and an integer array holding which pins the tilt switches were connected to. I traversed through the array holding the tilt switch pins and set the pins to be inputs. Initially, I had all of my tilt switches connected to Arduino port D pins, so I could put all of the pin locations in the same array as seen below.
+In this first design, I had a constant integer variable holding the number of tilt switches I was using and an integer array holding which pins the tilt switches were connected to. I traversed through the tilt switch pins array and set the pins to be inputs. Initially, I had all of my tilt switches connected to Arduino port D pins, so I could put all of the pin locations in the same array as seen below.
 
 ```c
 const int numTiltSwitches = 4;
