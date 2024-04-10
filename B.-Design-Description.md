@@ -109,4 +109,5 @@ int checkAllOn(int numTiltSwitches, int tiltSwitches[])
 
 <br>
 
+___
 ### Next Page: <a href="https://github.com/clairehopfensperger/ECE484_Tilt_Switch/wiki/C.-Results">C. Results</a>
