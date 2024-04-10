@@ -3,7 +3,7 @@ My goal was to interface a tilt switch (more information in [README](https://git
 <br><br>
 
 ## Approach
-Since the tilt switch is a very simple "chip" and is in one of two states ("ON" or "OFF") at all times, I decided that I would make a library of helper functions to help the user create more complex projects using the tilt switch. 
+Since the tilt switch is a very simple "chip" and is in one of two states ("ON" or "OFF") at all times, I decided that I would make a C library of helper functions to help the user create more complex projects using the tilt switch. 
 <br>
 
 ### Steps I Took to Create the Tilt Switch Library:
