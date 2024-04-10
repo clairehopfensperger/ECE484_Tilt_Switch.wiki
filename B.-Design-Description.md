@@ -24,7 +24,7 @@ Because I added the LCD screen, I had to adjust which digital pins my tilt switc
 ### Initial Program: XY Plane Level
 
 #### tilt_level.c
-As seen below, I had constant variables that held the number of tilt switches I was using and which pins they were connected to. Then, I traversed through the array holding the tilt switch pins and set them to be inputs. Initially, I had all of my tilt switches connected to Arduino port D pins, so I could put all of the pin locations in the same array.
+In this first design, I had a constant integer variable holding the number of tilt switches I was using and an integer array holding which pins the tilt switches were connected to. I traversed through the array holding the tilt switch pins and set the pins to be inputs. Initially, I had all of my tilt switches connected to Arduino port D pins, so I could put all of the pin locations in the same array as seen below.
 
 ```c
 const int numTiltSwitches = 4;
